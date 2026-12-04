@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f8eee9" />
+  <title>Abhishek & Sheetal | Engagement Invitation</title>
+  <meta name="description" content="Join us to celebrate the engagement of Abhishek Tiwari and Sheetal Shukla on 9 December 2026." />
+  <!-- WhatsApp & Social Media Cover Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Abhishek & Sheetal | Engagement Invitation" />
+  <meta property="og:description" content="Together with our families, we invite you to celebrate our engagement on 09 December 2026 at Naik Residency." />
+  <meta property="og:image" content="https://res.cloudinary.com/bpmqmvio/image/upload/w_1200,h_630,c_fill,g_faces,q_80/v1796365460/IMG-20261118-WA0042.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #fbf5f0;
+      --blush: #efd9d3;
+      --rose: #c88f88;
+      --ink: #51413e;
+      --muted: #887671;
+      --gold: #b99a70;
+      --white: #fffdfa;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); background: var(--paper);
+      font-family: "DM Sans", sans-serif; font-weight: 300;
+      overflow-x: hidden;
+    }
+    button, a { font: inherit; }
+
+    /* Ambient Flower & Petal Motion Layer */
+    #flower-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .hero {
+      min-height: 100svh; display: grid; place-items: center; text-align: center;
+      padding: 54px 22px; position: relative; overflow: hidden;
+      background: radial-gradient(ellipse at 50% 35%, #fffdfa 0%, var(--paper) 62%, #f1dfd9 100%);
+    }
+    .hero:before, .hero:after {
+      content: ""; position: absolute; width: 230px; height: 230px; border: 1px solid #d8b9ae;
+      border-radius: 50%; opacity: .45;
+    }
+    .hero:before { top: -125px; left: -110px; }
+    .hero:after { bottom: -145px; right: -100px; }
+    .hero-inner { max-width: 620px; position: relative; z-index: 1; animation: rise 1.2s ease both; }
+    .eyebrow { letter-spacing: .28em; text-transform: uppercase; font-size: 10px; color: var(--rose); }
+    .ornament { color: var(--gold); font-size: 23px; margin: 25px 0 18px; }
+    h1, h2, .names, .script {
+      font-family: "Cormorant Garamond", Georgia, serif; font-weight: 400;
+    }
+    h1 { font-size: clamp(43px, 11vw, 76px); line-height: .98; margin: 0; }
+    .amp { color: var(--rose); font-style: italic; font-size: .78em; }
+    .hero-sub { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; margin-top: 25px; color: var(--muted); }
+    .open-btn {
+      margin-top: 36px; padding: 13px 27px; border: 1px solid var(--rose); color: var(--ink);
+      background: transparent; border-radius: 30px; letter-spacing: .12em; text-transform: uppercase;
+      font-size: 10px; cursor: pointer; transition: .25s;
+    }
+    .open-btn:hover { background: var(--rose); color: white; }
+    .scroll-note { position: absolute; bottom: 22px; left: 0; right: 0; color: var(--muted); font-size: 9px; letter-spacing: .2em; text-transform: uppercase; }
+    .section { padding: 82px 22px; text-align: center; position: relative; }
+    .section-inner { width: min(100%, 650px); margin: auto; position: relative; z-index: 1; }
+    .small-title { color: var(--rose); font-size: 10px; letter-spacing: .25em; text-transform: uppercase; }
+    h2 { font-size: clamp(36px, 8vw, 54px); line-height: 1.05; margin: 15px 0; }
+    .intro { max-width: 480px; margin: 18px auto 0; line-height: 1.9; color: var(--muted); font-size: 14px; }
+    .couple-card {
+      margin: 34px auto 0; padding: 34px 20px; border: 1px solid #e5cec6; max-width: 510px;
+      background: rgba(255,253,250,.72); backdrop-filter: blur(4px); position: relative;
+    }
+    .couple-card:before, .couple-card:after { content: "✦"; position: absolute; color: var(--gold); background: var(--paper); padding: 0 9px; }
+    .couple-card:before { top: -9px; left: calc(50% - 9px); }
+    .couple-card:after { bottom: -9px; left: calc(50% - 9px); }
+    .person { margin: 10px 0 22px; }
+    .person:last-child { margin-bottom: 0; }
+    .names { font-size: clamp(34px, 8vw, 47px); }
+    .parents { color: var(--muted); font-size: 12px; line-height: 1.8; margin-top: 5px; }
+    .divider { color: var(--gold); font-family: Georgia, serif; font-size: 20px; margin: 12px 0; }
+
+    /* Photo Slider */
+    .gallery-section { padding-top: 24px; }
+    .slider-wrap {
+      position: relative;
+      max-width: 460px;
+      margin: 28px auto 0;
+      padding: 12px;
+      background: var(--white);
+      border: 1px solid #e5cec6;
+      box-shadow: 0 14px 35px rgba(81, 65, 62, 0.06);
+    }
+    .slider-viewport {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      background: #f5ebe6;
+    }
+    .slider-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .slide {
+      min-width: 100%;
+      height: 100%;
+    }
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 253, 250, 0.85);
+      background: rgba(81, 65, 62, 0.42);
+      backdrop-filter: blur(4px);
+      color: var(--white);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      transition: background 0.25s ease, transform 0.25s ease;
+      z-index: 2;
+    }
+    .slider-btn:hover {
+      background: var(--rose);
+      border-color: var(--rose);
+    }
+    .slider-btn.prev { left: 20px; }
+    .slider-btn.next { right: 20px; }
+    .slider-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      background: #dec6be;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .dot.active {
+      background: var(--rose);
+      width: 20px;
+      border-radius: 99px;
+    }
+
+    .details { background: #f2e2dc; }
+    .detail-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 30px; }
+    .detail { padding: 25px 12px; background: rgba(255,253,250,.72); border: 1px solid #ead4cd; }
+    .detail-label { color: var(--rose); font-size: 9px; letter-spacing: .2em; text-transform: uppercase; }
+    .detail-value { font-family: "Cormorant Garamond", Georgia, serif; font-size: 25px; margin-top: 9px; }
+    .venue { margin: 28px auto 0; padding: 26px 16px; border-top: 1px solid #d9bdb4; border-bottom: 1px solid #d9bdb4; }
+    .venue-name { font-family: "Cormorant Garamond", Georgia, serif; font-size: 29px; }
+    .venue-address { color: var(--muted); line-height: 1.8; font-size: 13px; margin-top: 6px; }
+    .map-btn {
+      display: inline-block; margin-top: 18px; color: var(--ink); text-decoration: none; font-size: 10px;
+      text-transform: uppercase; letter-spacing: .15em; border-bottom: 1px solid var(--rose); padding-bottom: 5px;
+    }
+    .countdown { display: flex; justify-content: center; gap: 12px; margin: 28px 0 0; }
+    .timebox { min-width: 62px; }
+    .timebox strong { display: block; font-family: "Cormorant Garamond", Georgia, serif; font-size: 35px; font-weight: 400; }
+    .timebox span { color: var(--muted); font-size: 9px; text-transform: uppercase; letter-spacing: .12em; }
+    .contacts {
+      margin-top: 34px; padding-top: 24px; border-top: 1px solid #e5cec6;
+      max-width: 440px; margin-left: auto; margin-right: auto;
+    }
+    .contact-links {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 24px;
+      margin-top: 12px; font-size: 13px;
+    }
+    .contact-links a {
+      color: var(--ink); text-decoration: none; border-bottom: 1px solid transparent; transition: .2s;
+    }
+    .contact-links a:hover { color: var(--rose); border-bottom-color: var(--rose); }
+    footer { padding: 38px 20px 48px; text-align: center; background: #f2e2dc; color: var(--muted); position: relative; }
+    footer .script { color: var(--ink); font-size: 34px; }
+    footer p { font-size: 10px; letter-spacing: .12em; margin-top: 8px; }
+    .fade { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s ease; }
+    .fade.visible { opacity: 1; transform: translateY(0); }
+    @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 420px) {
+      .section { padding: 68px 18px; }
+      .detail-grid { gap: 8px; }
+      .detail { padding: 21px 8px; }
+      .detail-value { font-size: 22px; }
+      .slider-btn { width: 30px; height: 30px; }
+      .slider-btn.prev { left: 16px; }
+      .slider-btn.next { right: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating Flowers & Petals Overlay -->
+  <canvas id="flower-canvas" aria-hidden="true"></canvas>
+
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <div class="eyebrow">Together with our families</div>
+      <div class="ornament">✧ &nbsp; ❀ &nbsp; ✧</div>
+      <div class="eyebrow">Invite you to celebrate the engagement of</div>
+      <h1 style="margin-top:24px">Abhishek <span class="amp">&</span><br>Sheetal</h1>
+      <div class="hero-sub">A promise of forever</div>
+      <button class="open-btn" onclick="document.getElementById('invitation').scrollIntoView({behavior:'smooth'})">Open Invitation ↓</button>
+    </div>
+    <div class="scroll-note">A beautiful beginning · 09 December 2026</div>
+  </header>
+
+  <main id="invitation">
+    <section class="section fade">
+      <div class="section-inner">
+        <div class="small-title">With love and blessings</div>
+        <h2>Two hearts,<br>one beautiful beginning.</h2>
+        <p class="intro">With the blessings of our parents, we joyfully invite you to be a part of our engagement celebration and share in the happiness of this special day.</p>
+        <div class="couple-card">
+          <div class="person">
+            <div class="names">Abhishek Tiwari</div>
+            <div class="parents">Son of Jagdish Tiwari &amp; Usha Tiwari</div>
+          </div>
+          <div class="divider">♡</div>
+          <div class="person">
+            <div class="names">Sheetal Shukla</div>
+            <div class="parents">Daughter of Vinod Shukla &amp; Pinky Shukla</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Couple Photo Slider -->
+    <section class="section gallery-section fade">
+      <div class="section-inner">
+        <div class="small-title">Captured moments</div>
+        <h2>Our Journey</h2>
+        <div class="slider-wrap" id="photo-slider">
+          <div class="slider-viewport">
+            <div class="slider-track" id="slider-track">
+              <div class="slide"><img src="https://res.cloudinary.com/bpmqmvio/image/upload/v1796365460/IMG-20261118-WA0042.jpg" alt="Abhishek and Sheetal 1" loading="lazy"></div>
+              <div class="slide"><img src="https://res.cloudinary.com/bpmqmvio/image/upload/v1796365430/IMG-20261118-WA0039.jpg" alt="Abhishek and Sheetal 2" loading="lazy"></div>
+              <div class="slide"><img src="https://res.cloudinary.com/bpmqmvio/image/upload/v1796365395/IMG-20261118-WA0040.jpg" alt="Abhishek and Sheetal 3" loading="lazy"></div>
+              <div class="slide"><img src="https://res.cloudinary.com/bpmqmvio/image/upload/v1796365349/IMG-20261118-WA0038.jpg" alt="Abhishek and Sheetal 4" loading="lazy"></div>
+              <div class="slide"><img src="https://res.cloudinary.com/bpmqmvio/image/upload/v1796364991/IMG-20261118-WA0036.jpg" alt="Abhishek and Sheetal 5" loading="lazy"></div>
+            </div>
+            <button class="slider-btn prev" id="prev-slide" aria-label="Previous photo">&#10094;</button>
+            <button class="slider-btn next" id="next-slide" aria-label="Next photo">&#10095;</button>
+          </div>
+          <div class="slider-dots" id="slider-dots" role="tablist" aria-label="Slide navigation"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section details fade">
+      <div class="section-inner">
+        <div class="small-title">Please join us</div>
+        <h2>The Engagement</h2>
+        <div class="detail-grid">
+          <div class="detail"><div class="detail-label">Date</div><div class="detail-value">09 December<br>2026</div></div>
+          <div class="detail"><div class="detail-label">Time</div><div class="detail-value">3:00 PM –<br>11:00 PM</div></div>
+        </div>
+        <div class="venue">
+          <div class="detail-label">Celebration venue</div>
+          <div class="venue-name">Naik Residency</div>
+          <div class="venue-address">Kalamab Beach,<br>Nallasopara West</div>
+          <a class="map-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Naik+Residency+Kalamab+Beach+Nallasopara+West">View on Google Maps ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section fade">
+      <div class="section-inner">
+        <div class="small-title">Counting down to forever</div>
+        <h2>See you there!</h2>
+        <div class="countdown" aria-live="polite">
+          <div class="timebox"><strong id="days">--</strong><span>Days</span></div>
+          <div class="timebox"><strong id="hours">--</strong><span>Hours</span></div>
+          <div class="timebox"><strong id="minutes">--</strong><span>Minutes</span></div>
+          <div class="timebox"><strong id="seconds">--</strong><span>Seconds</span></div>
+        </div>
+        <p class="intro" style="font-size:13px; margin-top:26px;">Your presence will make our day more special.</p>
+        <div class="contacts">
+          <div class="detail-label">With Warm Regards</div>
+          <div class="contact-links">
+            <a href="tel:+918446384462">Yogesh Tiwari: 8446384462</a>
+            <a href="tel:+919323035001">Jagdish Tiwari: 9323035001</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="ornament">✧ ❀ ✧</div>
+    <div class="script">Abhishek &amp; Sheetal</div>
+    <p>WITH LOVE · 09.12.2026</p>
+  </footer>
+
+  <script>
+    // Engagement date: 9 December 2026, 3:00 PM IST.
+    const eventDate = new Date("2026-12-09T15:00:00+05:30").getTime();
+    function updateCountdown() {
+      const distance = eventDate - Date.now();
+      const values = distance <= 0
+        ? [0, 0, 0, 0]
+        : [Math.floor(distance / 86400000), Math.floor((distance % 86400000) / 3600000),
+           Math.floor((distance % 3600000) / 60000), Math.floor((distance % 60000) / 1000)];
+      ["days", "hours", "minutes", "seconds"].forEach((id, i) => {
+        document.getElementById(id).textContent = String(values[i]).padStart(2, "0");
+      });
+    }
+    updateCountdown(); setInterval(updateCountdown, 1000);
+
+    // Scroll reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".fade").forEach(el => observer.observe(el));
+
+    // Image Slider (auto-play, arrows, dots, and mobile touch swipe)
+    (function initSlider() {
+      const track = document.getElementById("slider-track");
+      const slides = track.querySelectorAll(".slide");
+      const dotsWrap = document.getElementById("slider-dots");
+      const sliderWrap = document.getElementById("photo-slider");
+      let current = 0;
+      let autoTimer;
+
+      slides.forEach((_, idx) => {
+        const dot = document.createElement("button");
+        dot.className = "dot" + (idx === 0 ? " active" : "");
+        dot.setAttribute("aria-label", `Go to photo ${idx + 1}`);
+        dot.addEventListener("click", () => goTo(idx));
+        dotsWrap.appendChild(dot);
+      });
+
+      const dots = dotsWrap.querySelectorAll(".dot");
+
+      function goTo(index) {
+        current = (index + slides.length) % slides.length;
+        track.style.transform = `translateX(-${current * 100}%)`;
+        dots.forEach((d, i) => d.classList.toggle("active", i === current));
+      }
+
+      function startAuto() {
+        stopAuto();
+        autoTimer = setInterval(() => goTo(current + 1), 3800);
+      }
+
+      function stopAuto() {
+        if (autoTimer) clearInterval(autoTimer);
+      }
+
+      document.getElementById("prev-slide").addEventListener("click", () => {
+        goTo(current - 1);
+        startAuto();
+      });
+
+      document.getElementById("next-slide").addEventListener("click", () => {
+        goTo(current + 1);
+        startAuto();
+      });
+
+      sliderWrap.addEventListener("mouseenter", stopAuto);
+      sliderWrap.addEventListener("mouseleave", startAuto);
+
+      let touchStartX = 0;
+      track.addEventListener("touchstart", e => {
+        touchStartX = e.touches[0].clientX;
+        stopAuto();
+      }, { passive: true });
+
+      track.addEventListener("touchend", e => {
+        const diff = touchStartX - e.changedTouches[0].clientX;
+        if (Math.abs(diff) > 40) {
+          goTo(diff > 0 ? current + 1 : current - 1);
+        }
+        startAuto();
+      });
+
+      startAuto();
+    })();
+
+    // Ambient Floating Flowers & Petals
+    (function initFlowers() {
+      const canvas = document.getElementById("flower-canvas");
+      const ctx = canvas.getContext("2d");
+      let width, height, items;
+
+      const palette = [
+        "#dfb3ac", // dusty rose
+        "#e8c5be", // soft blush
+        "#cfa097", // warm rose
+        "#d8be98"  // champagne gold
+      ];
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        const count = Math.min(24, Math.max(12, Math.floor(width / 55)));
+        items = Array.from({ length: count }, () => spawn(true));
+      }
+
+      function spawn(randomY = false) {
+        const isBlossom = Math.random() > 0.55; // mix of 5-petal blossoms & single petals
+        return {
+          x: Math.random() * width,
+          y: randomY ? Math.random() * height : -25,
+          size: isBlossom ? 7 + Math.random() * 6 : 5 + Math.random() * 5,
+          speedY: 0.35 + Math.random() * 0.55,
+          driftX: (Math.random() - 0.5) * 0.35,
+          swayAmp: 0.3 + Math.random() * 0.5,
+          swayFreq: 0.008 + Math.random() * 0.008,
+          phase: Math.random() * Math.PI * 2,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.015,
+          opacity: 0.25 + Math.random() * 0.28,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          isBlossom
+        };
+      }
+
+      function drawBlossom(size, color) {
+        ctx.fillStyle = color;
+        for (let i = 0; i < 5; i++) {
+          ctx.save();
+          ctx.rotate((i * Math.PI * 2) / 5);
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.bezierCurveTo(size * 0.45, -size * 0.35, size * 0.55, -size * 0.95, 0, -size);
+          ctx.bezierCurveTo(-size * 0.55, -size * 0.95, -size * 0.45, -size * 0.35, 0, 0);
+          ctx.fill();
+          ctx.restore();
+        }
+        // Subtle gold center
+        ctx.fillStyle = "#b99a70";
+        ctx.beginPath();
+        ctx.arc(0, 0, size * 0.18, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function drawPetal(size, color) {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(0, -size);
+        ctx.bezierCurveTo(size * 0.75, -size * 0.35, size * 0.75, size * 0.55, 0, size);
+        ctx.bezierCurveTo(-size * 0.75, size * 0.55, -size * 0.75, -size * 0.35, 0, -size);
+        ctx.fill();
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < items.length; i++) {
+          const f = items[i];
+          f.y += f.speedY;
+          f.x += f.driftX + Math.sin(f.y * f.swayFreq + f.phase) * f.swayAmp;
+          f.angle += f.spin;
+
+          if (f.y > height + 30) {
+            items[i] = spawn(false);
+            continue;
+          }
+
+          ctx.save();
+          ctx.translate(f.x, f.y);
+          ctx.rotate(f.angle);
+          ctx.globalAlpha = f.opacity;
+
+          if (f.isBlossom) {
+            drawBlossom(f.size, f.color);
+          } else {
+            drawPetal(f.size, f.color);
+          }
+
+          ctx.restore();
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener("resize", resize);
+      resize();
+      animate();
+    })();
+  </script>
+</body>
+</html>
