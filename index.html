@@ -6,13 +6,20 @@
   <meta name="theme-color" content="#f8eee9" />
   <title>Abhishek & Sheetal | Engagement Invitation</title>
   <meta name="description" content="Join us to celebrate the engagement of Abhishek Tiwari and Sheetal Shukla on 9 December 2026." />
+
   <!-- WhatsApp & Social Media Cover Preview -->
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Abhishek & Sheetal Engagement" />
   <meta property="og:title" content="Abhishek & Sheetal | Engagement Invitation" />
   <meta property="og:description" content="Together with our families, we invite you to celebrate our engagement on 09 December 2026 at Naik Residency." />
-  <meta property="og:image" content="https://res.cloudinary.com/bpmqmvio/image/upload/w_1200,h_630,c_fill,g_faces,q_80/v1796365460/IMG-20261118-WA0042.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
+  <meta property="og:image" content="https://res.cloudinary.com/bpmqmvio/image/upload/c_fill,w_800,h_420,q_60/v1796365460/IMG-20261118-WA0042.jpg" />
+  <meta property="og:image:secure_url" content="https://res.cloudinary.com/bpmqmvio/image/upload/c_fill,w_800,h_420,q_60/v1796365460/IMG-20261118-WA0042.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="800" />
+  <meta property="og:image:height" content="420" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://res.cloudinary.com/bpmqmvio/image/upload/c_fill,w_800,h_420,q_60/v1796365460/IMG-20261118-WA0042.jpg" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -427,7 +434,7 @@
       }
 
       function spawn(randomY = false) {
-        const isBlossom = Math.random() > 0.55; // mix of 5-petal blossoms & single petals
+        const isBlossom = Math.random() > 0.55;
         return {
           x: Math.random() * width,
           y: randomY ? Math.random() * height : -25,
@@ -457,7 +464,6 @@
           ctx.fill();
           ctx.restore();
         }
-        // Subtle gold center
         ctx.fillStyle = "#b99a70";
         ctx.beginPath();
         ctx.arc(0, 0, size * 0.18, 0, Math.PI * 2);
